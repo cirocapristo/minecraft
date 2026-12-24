@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17252c" />
+    <title>Blocklands — mundo de bloques 3D</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game" aria-label="Mundo de bloques 3D"></div>
+      <div class="vignette"></div>
+      <div id="hurt-flash" class="hurt-flash" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="brand"><span class="brand-icon">▦</span><span>BLOCK<span class="brand-accent">LANDS</span></span><small>SANDBOX 3D</small></div>
+        <div class="top-stats"><span class="status-dot"></span><span id="world-location">MUNDO INFINITO</span><span class="stat-sep"></span><span id="day-clock">DÍA 1</span><span class="stat-sep"></span><span id="weather-status">DESPEJADO</span><span class="stat-sep"></span><span id="coords">X 0 · Y 0 · Z 0</span><span class="stat-sep"></span><span id="chunk-count">0 CHUNKS</span><span class="stat-sep"></span><span id="fps">60 FPS</span></div>
+      </header>
+      <section class="quest"><small>OBJETIVO</small><strong id="quest-title">Explora y construye</strong><span id="quest-text">Visita la aldea (X 24, Z 16) y busca diamantes bajo Y −20.</span><div class="quest-progress"><span id="diamond-count">0</span> diamantes encontrados</div></section>
+      <div id="crosshair" class="crosshair" aria-hidden="true"><i></i><i></i></div>
+      <div id="hit-marker" class="hit-marker" aria-hidden="true">×</div>
+      <div id="bow-charge" class="bow-charge hidden" aria-hidden="true"><span></span></div>
+      <div id="weapon-view" class="weapon-view" aria-hidden="true"><div class="hand-rig"><div class="hand-arm"><span class="hand-sleeve"></span><span class="hand-palm"></span><span class="hand-thumb"></span></div><img id="weapon-view-icon" alt=""></div><div id="weapon-view-name"></div><small id="weapon-view-hint"></small><div class="weapon-recovery"><span id="weapon-recovery-fill"></span></div></div>
+      <div id="target-label" class="target-label"></div>
+      <div id="boss-bar" class="boss-bar hidden"><strong id="boss-name"></strong><div><span id="boss-health"></span></div></div>
+      <div id="mining" class="mining"><div id="mining-fill"></div></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div class="hud-bottom"><div class="controls-hint"><span><kbd>WASD</kbd> Mover</span><span><kbd>ESPACIO</kbd> Saltar / trepar</span><span><kbd>SHIFT</kbd> Correr</span><span><kbd>C</kbd> Agacharse</span><span><kbd>CLIC IZQ.</kbd> Picar / atacar</span><span><kbd>CLIC DER.</kbd> Colocar / abrir / comer</span><span><kbd>E</kbd> Inventario</span></div><div id="survival-hud" class="survival-hud"><div id="hearts" aria-label="Vida"></div><div id="hunger" aria-label="Hambre"></div></div><div id="hotbar" class="hotbar" aria-label="Barra rápida"></div></div>
+      <button id="crouch-button" class="crouch-button" type="button" aria-label="Agacharse" aria-pressed="false"><span class="crouch-symbol" aria-hidden="true">▾</span><span class="crouch-label">AGACHARSE</span><kbd>C</kbd></button>
+      <div id="menu" class="overlay">
+        <div class="menu-card"><div class="eyebrow">MUNDO DE BLOQUES · THREE.JS</div><div class="hero-block">▦</div><h1>BLOCK<span>LANDS</span></h1><p id="menu-description">Explora, construye y sobrevive en un mundo de bloques.</p><div class="mode-picker"><button id="mode-survival" type="button" class="active">♥ Supervivencia</button><button id="mode-creative" type="button">✦ Creativo</button></div><div id="terrain-choice" class="terrain-choice"><strong>TIPO DE TERRENO</strong><div class="mode-picker"><button id="terrain-relief" type="button" class="active" aria-pressed="true">⛰ Con relieve</button><button id="terrain-flat" type="button" aria-pressed="false">▱ Plano</button></div><strong>VEGETACIÓN NATURAL</strong><div class="mode-picker"><button id="vegetation-on" type="button" class="active" aria-pressed="true">🌳 Con vegetación</button><button id="vegetation-off" type="button" aria-pressed="false">▱ Sin vegetación</button></div><small>Las construcciones se comparten entre ambas opciones.</small></div><button id="start-button" class="primary-button" type="button">ENTRAR AL MUNDO <span>→</span></button><button id="ocean-button" class="ocean-button" type="button">🌊 IR AL MAR</button><button id="new-world-button" class="text-button" type="button">Crear un mundo nuevo</button><div class="menu-keyline"><span>WASD MOVER</span><span>RATÓN MIRAR</span><span>E INVENTARIO</span></div></div>
+      </div>
+      <div id="inventory-panel" class="inventory-panel hidden" role="dialog" aria-modal="true" aria-label="Inventario y fabricación">
+        <div class="inventory-head"><div><small>AVENTURA · ALMACÉN · TALLER</small><h2>Inventario <span>& mochila</span></h2></div><button id="close-inventory" type="button" aria-label="Cerrar inventario">✕</button></div>
+        <div class="inventory-toolbar"><label class="inventory-search-label"><span>⌕</span><input id="inventory-search" type="search" placeholder="Buscar objetos o recetas..." autocomplete="off" aria-label="Buscar objetos o recetas"></label><div id="inventory-summary" class="inventory-summary"></div></div>
+        <div class="inventory-content">
+          <div class="inventory-side"><div class="section-heading"><h3>Objetos</h3><span id="inventory-result-count"></span></div><div id="inventory-filters" class="inventory-filters"><button type="button" data-category="all" class="active">Todos</button><button type="button" data-category="blocks">Bloques</button><button type="button" data-category="materials">Materiales</button><button type="button" data-category="tools">Herramientas</button><button type="button" data-category="weapons">Armas</button><button type="button" data-category="food">Comida</button><button type="button" data-category="mobs">Criaturas</button></div><div id="inventory-items" class="inventory-items"></div><div class="assign-section"><div class="section-heading"><h3>Barra rápida</h3><div class="assign-actions"><button id="store-slot" type="button">Guardar ranura ↓</button><button id="clear-slot" type="button">Vaciar</button></div></div><p id="assign-hint"></p><div id="inventory-hotbar" class="inventory-hotbar"></div></div></div>
+          <div class="crafting-side"><div class="section-heading"><h3>Fabricación</h3><label class="craftable-toggle"><input id="craftable-only" type="checkbox"> Solo disponibles</label></div><div id="recipes" class="recipes"></div></div>
+          <section class="backpack-side" aria-label="Mochila grande"><div class="section-heading"><h3>Mochila grande</h3><span id="backpack-count">0/54 casillas</span></div><div id="backpack-grid" class="backpack-grid" aria-label="54 casillas de almacenamiento"></div><p>Arrastra aquí un objeto de la barra rápida o pulsa «Guardar ranura» · Clic para sacar · Clic derecho para sacar uno</p></section>
+        </div>
+        <div class="inventory-foot respawn-foot"><button id="set-respawn" type="button">Fijar reaparición aquí</button><span id="respawn-location"></span><span>Guarda tu punto de construcción · <kbd>Esc</kbd> volver</span></div>
+      </div>
+      <div id="chest-panel" class="inventory-panel chest-panel hidden" role="dialog" aria-modal="true" aria-label="Cofre de la aldea">
+        <div class="inventory-head"><div><small id="container-subtitle">BOTÍN DE LA ALDEA</small><h2><span id="container-title">Cofre</span> <span>& tus objetos</span></h2></div><button id="close-chest" type="button" aria-label="Cerrar contenedor">✕</button></div>
+        <div class="chest-content"><section><div class="section-heading"><h3 id="container-section-title">Cofre</h3><span id="chest-count">0/27 casillas</span></div><div id="chest-grid" class="chest-grid"></div><button id="dispenser-lava-button" class="text-button hidden" type="button">Meter cubo de lava</button></section><section><div class="section-heading"><h3>Tus objetos</h3><span id="chest-player-count"></span></div><input id="container-search" type="search" placeholder="Buscar objetos..." autocomplete="off" aria-label="Buscar objetos para el contenedor"><div id="chest-player-items" class="chest-player-items"></div></section></div>
+        <div class="inventory-foot" id="container-help">Clic en el botín para llevártelo · Clic derecho para coger uno · Clic en tus objetos para guardarlos · <kbd>E</kbd> cerrar</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
